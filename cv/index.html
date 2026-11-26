@@ -7,14 +7,14 @@
     <title>James Ridey | Software engineer</title>
     <meta
       name="description"
-      content="Full-stack software engineer with experience at Nullify, Canva and Google. Relocating to the San Francisco Bay Area."
+      content="Full-stack software engineer with experience at Nullify, Canva, and Google. Relocating to the San Francisco Bay Area."
     />
     <link rel="canonical" href="https://cv.jamesridey.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="James Ridey | Software engineer" />
     <meta
       property="og:description"
-      content="Full-stack engineer: five years at Canva, now owner of Nullify's rebuilt frontend. Relocating to the San Francisco Bay Area."
+      content="Full-stack software engineer: five years at Canva, now leading the rebuilt frontend at Nullify. Relocating to the San Francisco Bay Area."
     />
     <meta property="og:url" content="https://cv.jamesridey.dev/" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
@@ -49,13 +49,14 @@
         <div class="hero-copy">
           <h1 id="intro-title">James Ridey</h1>
           <p class="hero-lead">
-            Full-stack software engineer. Five years at Canva, now the primary
-            owner of Nullify’s rebuilt frontend.
+            Full-stack software engineer. Five years at Canva, now owning the
+            rebuilt frontend at Nullify.
           </p>
           <p class="hero-description">
-            I enjoy hard debugging and performance work, from framework
-            internals to Go services and CUDA kernels. Outside work I build
-            hardware, including an 8-bit CPU that was fabricated as a real chip.
+            I enjoy tricky debugging and performance problems, whether in
+            frontend frameworks, Go backends, or GPU code. In my spare time I
+            work on electronics and robotics projects like a robot dog, an
+            e-paper smartwatch, and a custom 8-bit CPU.
           </p>
           <p class="location">
             Sydney, Australia · Australian citizen (E-3 eligible) · Relocating
@@ -89,44 +90,43 @@
             <div class="role-work">
               <p class="role-summary">Rebuilding the frontend</p>
               <p>
-                I rebuilt Nullify’s frontend from the ground up with Vite and an
-                atomic component architecture, now 470 components. I owned the
-                architecture and built most of the features, and cut the
-                compressed initial JS and CSS from 932 kB to 453 kB.
+                I rebuilt Nullify’s frontend with Vite and an atomic component
+                structure, now around 470 components. I designed the setup,
+                built most of the features, and cut the compressed initial JS
+                and CSS bundle from 932 kB to 453 kB.
               </p>
               <p>
-                AI-generated code kept making the same mistakes, like adding new
-                buttons instead of reusing existing ones. I defined ESLint rules
-                for component dependency direction, colour tokens, and shared
-                primitives so those mistakes fail the lint.
+                AI-generated PRs kept making the same mistakes, like creating
+                one-off buttons instead of reusing shared components. I wrote
+                ESLint rules to enforce component boundaries, colour tokens, and
+                shared primitives so those mistakes get caught in lint.
               </p>
               <p>
-                For visual regressions, Playwright screenshots selected
-                Storybook components in light and dark themes on the PR and its
-                base, ImageMagick diffs them, and the differences are posted on
-                the pull request. End-to-end tests cover the main UI flows.
+                To catch visual regressions, Playwright screenshots selected
+                Storybook components in light and dark themes against the base
+                branch, ImageMagick diffs them, and CI posts any changes on the
+                PR. End-to-end tests cover the main UI flows.
               </p>
               <h4 class="work-heading">Backend startup time</h4>
               <p>
-                Removing OpenAPI reflection from Go startup cut Lambda
-                initialisation from 1.9 s to 1.1 s in a development deployment.
-                Keeping a Python process alive across warm invocations cut
-                Python startup overhead from 9.7 s to 50 ms.
+                Removing OpenAPI reflection from Go startup cut Lambda init time
+                from 1.9 s to 1.1 s in a dev deployment. Keeping a Python
+                process warm across invocations cut Python startup overhead from
+                9.7 s to 50 ms.
               </p>
 
               <h4 class="work-heading">
                 Tracking down broken links in Next.js
               </h4>
               <p>
-                Links stopped responding after a Next.js upgrade. I spent
-                several days stepping through JavaScript in the browser and
-                comparing the execution with the framework source to understand
-                the failure. I found the cause and wrote a patch.
+                Links stopped working after a Next.js upgrade. I spent a few
+                days stepping through compiled JS in the browser alongside the
+                Next.js source, tracked down the cause, and wrote a patch.
               </p>
               <p>
-                Prefetching in a static export was receiving HTML where it
-                expected React Server Component data. By the time I had a patch,
-                someone else had already addressed the same bug.
+                Prefetching in a static export was getting HTML back where it
+                expected React Server Component data. By the time my patch was
+                ready, someone else had already fixed the same bug upstream.
               </p>
               <a href="https://github.com/vercel/next.js/issues/92341"
                 >Related Next.js issue</a
@@ -142,28 +142,27 @@
             <div class="role-work">
               <p class="role-summary">Previews for Magic Design</p>
               <p>
-                Magic Design needed to preview generated text and selected
-                photos in preset layouts outside the editor. Rendering each
-                design as a full DOM tree slowed the page down. I searched
-                Canva’s codebase for another approach and found the editor’s
-                canvas renderer.
+                Magic Design needed to preview generated text and user photos in
+                preset layouts outside the editor. Rendering every preview as a
+                full DOM tree bogged the page down. I dug through Canva’s
+                codebase for a better option and found the editor’s canvas
+                renderer.
               </p>
               <p>
-                I adapted it to produce image previews and agreed the reuse with
-                the editor team. By my estimate that saved months compared with
-                building a separate renderer.
+                I worked with the editor team to reuse it for image previews,
+                which saved months of work compared to building a new renderer.
               </p>
               <p class="role-summary">Team Brain</p>
               <p>
-                I worked with a backend engineer on Team Brain, a RAG prototype
-                that answered questions using users’ documents. I built the
-                frontend, and we demonstrated it together.
+                I paired with a backend engineer on Team Brain, a RAG prototype
+                that answered questions over a team’s documents. I built the
+                frontend and we demoed it together.
               </p>
               <p class="role-summary">Marketplace</p>
               <p>
-                I redesigned Marketplace’s search filters, which also reduced
-                their API response time, and added Forms, Polls, and Quizzes to
-                the editor’s search panel.
+                I redesigned Marketplace’s search filters, which also sped up
+                their API responses, and added Forms, Polls, and Quizzes to the
+                editor’s search panel.
               </p>
             </div>
           </article>
@@ -176,15 +175,14 @@
             <div class="role-work">
               <p class="role-summary">Neighbourly on a retail KaiOS phone</p>
               <p>
-                I extracted and reverse-engineered a factory-test app on the
-                phone. Its network diagnostic had a command-injection
-                vulnerability, which I used to enable development access on the
-                retail device.
+                I pulled a factory-test app off the phone and reverse-engineered
+                it. Its network diagnostic tool had a command-injection bug,
+                which I used to unlock dev access on the retail device.
               </p>
               <p>
-                I then ported Neighbourly to KaiOS/JioPhone. Keeping the app
-                small enough and running within 512 MB of RAM were the main
-                challenges. I also wrote the team’s first porting specification.
+                From there I ported Neighbourly to KaiOS/JioPhone, keeping the
+                app small enough to run inside 512 MB of RAM, and wrote the
+                team’s first porting spec.
               </p>
             </div>
           </article>
@@ -195,7 +193,7 @@
               <p class="date">2014–2017</p>
             </div>
             <div class="role-work">
-              <p>Built web applications using ASP.NET MVC and Angular.</p>
+              <p>Built web applications with ASP.NET MVC and Angular.</p>
             </div>
           </article>
         </div>
@@ -220,7 +218,7 @@
                 loading="lazy"
               />
               <figcaption>
-                On my shelf, generating new images every day.
+                Sits on my shelf and generates a new image every day.
               </figcaption>
             </figure>
             <div class="featured-copy">
@@ -229,64 +227,92 @@
               </p>
               <h3>E-paper frame with on-device image generation</h3>
               <p>
-                I wanted an e-paper art frame that generated its own images
-                locally. I had to adapt model exports and tensor dimensions,
-                then track down tokenisation and image-quality bugs.
+                I built an e-paper picture frame that generates its own artwork
+                locally on a Raspberry Pi. Getting SDXL Turbo running meant
+                fixing model exports, tensor shapes, tokenisation, and
+                image-quality bugs.
               </p>
               <p>
                 I added SDXL Turbo support to OnnxStream’s C++ inference engine
-                and contributed fixes to tokenisation, VAE scaling, and XNNPACK
-                integration.
+                along with fixes for tokenisation, VAE scaling, and XNNPACK.
                 <strong
-                  >The maintainers accepted five of my pull requests.</strong
+                  >Five of my pull requests were merged upstream.</strong
                 >
               </p>
               <p>
-                A FastAPI service runs image generation and keeps the image
-                history. I built web controls and colour processing for the
-                e-paper display. The frame sits on my shelf and runs every day.
+                A FastAPI service handles image generation and history, paired
+                with a small web UI and dithering pipeline tuned for the e-paper
+                panel.
               </p>
               <div class="project-links">
                 <a href="https://github.com/vitoplantamura/OnnxStream/pull/46"
-                  >SDXL Turbo contribution</a
+                  >SDXL Turbo PR</a
                 ><a href="https://github.com/AeroX2/ethereal-ink-frame"
                   >Frame source</a
                 >
               </div>
-              <h4 class="work-heading">Tracking down repeated image content</h4>
+              <h4 class="work-heading">Debugging repeated image artifacts</h4>
               <p>
-                To investigate mismatched output, I decoded OnnxStream’s latents
-                using the Diffusers VAE to help isolate the cause. Working with
-                the maintainer, I corrected the export’s latent dimensions to
-                resolve repeated image content. Later fixes addressed decoder
-                scaling and CLIP tokenisation.
+                When the generated images came out broken and repeating, I
+                dumped OnnxStream’s latents and decoded them with the Diffusers
+                VAE to see where things diverged. With the maintainer, I fixed
+                the exported latent dimensions, then followed up with fixes for
+                decoder scaling and CLIP tokenisation.
               </p>
               <a href="https://github.com/vitoplantamura/OnnxStream/issues/44"
-                >Read the investigation</a
+                >Read the issue thread</a
               >
             </div>
           </article>
           <div class="project-pair">
             <article class="project">
               <img
-                src="assets/jrb8.webp"
-                alt="JRB8 running on a Tiny Tapeout demonstration board, with its LEDs illuminated"
-                width="1536"
-                height="1024"
+                src="assets/robodog.webp"
+                alt="Blue and white 3D-printed robot dog assembled on an aluminium frame"
+                width="1200"
+                height="672"
                 loading="lazy"
               />
               <div class="project-copy">
                 <p class="project-domain">
-                  Verilog / CPU architecture / Compilers
+                  STM32 / CAN-FD / BLDC robotics
                 </p>
-                <h3>JRB8 8-bit computer</h3>
+                <h3>Robot dog &amp; custom motor controllers</h3>
                 <p>
-                  I designed an 8-bit CPU, instruction set, and assembler,
-                  tested it in simulation and on a Tang Nano 9K FPGA, then had
-                  it fabricated through Tiny Tapeout. I also built a language,
-                  compiler, and browser-based compile-flash-run tool.
+                  A 3D-printed brushless quadruped (based on Paul Gould’s open
+                  mechanical design) with an aluminium spine and custom STM32
+                  BLDC servo controllers mounted at every joint. The controllers
+                  run SimpleFOC with magnetic encoders, current sensing, and
+                  OpenBLT firmware updates over CAN-FD.
                 </p>
-                <a href="https://jamesridey.dev/?project=jrb8">Explore JRB8</a>
+                <a href="https://jamesridey.dev/projects/robodog"
+                  >See the robot dog build</a
+                >
+              </div>
+            </article>
+            <article class="project">
+              <img
+                src="assets/epaper-watch.webp"
+                alt="Working e-paper smart watch prototype in a 3D-printed case on a desk"
+                width="1200"
+                height="1600"
+                loading="lazy"
+              />
+              <div class="project-copy">
+                <p class="project-domain">
+                  KiCad / STM32WB / Kotlin
+                </p>
+                <h3>E-paper smart watch</h3>
+                <p>
+                  A wrist-worn watch built around a round 1.1-inch e-paper
+                  display, custom circular PCB, and 3D-printed case. The STM32WB
+                  firmware handles watch faces, alarms, timers, step tracking,
+                  and sensors, paired with a Kotlin Android app for
+                  notifications and Bluetooth firmware updates.
+                </p>
+                <a href="https://jamesridey.dev/projects/epaper-smart-watch"
+                  >See the watch build</a
+                >
               </div>
             </article>
             <article class="project">
@@ -303,14 +329,14 @@
                 </p>
                 <h3>Brother embroidery cartridge</h3>
                 <p>
-                  I built an Arduino reader to dump cartridge memory,
-                  investigated stitch data through hex and desktop-software
-                  analysis, and made a replacement cartridge the embroidery
-                  machine accepted. Others have reused the published findings
-                  and code.
+                  I wired up an Arduino reader to dump the proprietary cartridge
+                  memory, worked out the stitch format from hex dumps and the
+                  desktop software, and built a replacement cartridge the
+                  machine accepts. Other people have since reused the code and
+                  notes to load their own designs.
                 </p>
-                <a href="https://jamesridey.dev/?project=brother-cart"
-                  >Explore the cartridge project</a
+                <a href="https://jamesridey.dev/projects/brother-cart"
+                  >See the cartridge project</a
                 >
               </div>
             </article>
@@ -327,9 +353,9 @@
               <p class="project-domain">CUDA / GPU profiling / Open source</p>
               <h3>Minecraft pack.png seed search</h3>
               <p>
-                I used NVIDIA Visual Profiler to find threads exiting early.
-                Splitting the filtering and tree-position work into separate
-                CUDA kernels doubled the search speed.
+                NVIDIA Visual Profiler showed threads exiting early and wasting
+                warp cycles. Splitting seed filtering and tree-position checks
+                into separate CUDA kernels doubled the search speed.
               </p>
               <a
                 href="https://github.com/pack-png-mods/seed-reversal-gpu/pull/10"
@@ -339,11 +365,12 @@
           </article>
           <div class="workshop-link">
             <p>
-              My main site has more projects, including robotics and
-              electronics.
+              More builds on my main site, including the 8-bit CPU I had
+              fabricated on Tiny Tapeout, a wireless light gun, and other
+              electronics projects.
             </p>
             <a href="https://jamesridey.dev"
-              >Visit my project workshop <span aria-hidden="true">↗</span></a
+              >Visit jamesridey.dev <span aria-hidden="true">↗</span></a
             >
           </div>
         </div>
@@ -375,7 +402,7 @@
                 </dd>
               </div>
               <div>
-                <dt>Independent projects</dt>
+                <dt>Personal projects</dt>
                 <dd>
                   C/C++, CUDA, Verilog, C++ inference, STM32, ESP32, PCB design
                 </dd>
@@ -388,7 +415,7 @@
               <div>
                 <dt>Flare-On reverse engineering</dt>
                 <dd>
-                  Completed every challenge in 2022–2025.<br />157th of 4,100+
+                  Finished every challenge from 2022–2025.<br />157th of 4,100+
                   entrants in 2025.
                 </dd>
               </div>
@@ -445,7 +472,7 @@
     </main>
     <footer class="wrap">
       <span>James Ridey</span
-      ><a href="https://jamesridey.dev">Project workshop</a
+      ><a href="https://jamesridey.dev">jamesridey.dev</a
       ><a href="#top">Back to top ↑</a>
     </footer>
   </body>

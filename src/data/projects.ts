@@ -35,15 +35,15 @@ export const projects: Project[] = [
   {
     slug: 'jrb8',
     title: 'JRB8 computer',
-    eyebrow: 'A computer, the long way around',
+    eyebrow: '8-bit CPU on real silicon',
     category: 'Low-level',
     status: 'Working silicon',
     image: '/projects/jrb8-board-cover.webp',
     alt: 'The JRB8 computer running on a Tiny Tapeout demonstration board',
     summary:
-      'An 8-bit computer designed in Logisim, ported to Verilog, and manufactured through Tiny Tapeout.',
+      'An 8-bit computer designed in Logisim, ported to Verilog, and fabricated through Tiny Tapeout.',
     note:
-      'This began in high school after NAND2Tetris: first a Logisim machine and hand-designed control words, then an assembler and real programs, HDL and FPGA experiments, and finally a manufactured TinyTapeout CPU with its own language and browser toolchain.',
+      'Started in high school after working through NAND2Tetris. I built it in Logisim with hand-written control words, wrote an assembler and some programs, moved it to Verilog and an FPGA, and eventually taped it out on Tiny Tapeout with its own small language and browser flasher.',
     tags: ['Verilog', 'CPU design', 'Compilers'],
     href: 'https://github.com/AeroX2/tt06-jrb8-computer',
     credit: {
@@ -55,52 +55,52 @@ export const projects: Project[] = [
       { label: 'Original Logisim computer', href: 'https://github.com/AeroX2/8-bit-computer' },
       { label: 'TinyTapeout JRB8', href: 'https://github.com/AeroX2/tt06-jrb8-computer' }
     ],
-    journeyEyebrow: 'One idea, carried for years',
-    journeyTitle: 'From gates to silicon',
+    journeyEyebrow: 'Build timeline',
+    journeyTitle: 'How JRB8 came together',
     journey: [
-      { label: 'High school', title: 'Learn the machine', description: 'Worked through NAND2Tetris and started treating a computer as something that could be understood gate by gate.' },
-      { label: 'Logisim Evolution', title: 'Design an architecture', description: 'Built the CPU, instruction set, control ROM, ALU and jump behaviour; the exported tables map 256 eight-bit control rows and a later 998-row sixteen-bit instruction/control exploration.' },
-      { label: 'Software', title: 'Make it programmable', description: 'Wrote an assembler and programs including Fibonacci, prime generation, memory tests and an eight-digit Fibonacci implementation.' },
-      { label: 'HDL + FPGA', title: 'Leave the simulator', description: 'Moved the design into hardware-description languages, tested components, and used FPGA boards to validate the computer before fabrication.' },
-      { label: 'TinyTapeout', title: 'Manufacture the idea', description: 'Ported JRB8 to silicon, added SPI program storage, a small JRP language, compiler, tests, and a WebSerial compile-flash-run tool.' }
+      { label: 'High school', title: 'NAND2Tetris', description: 'Worked through NAND2Tetris and wanted to design a small computer from scratch.' },
+      { label: 'Logisim Evolution', title: 'Architecture & control ROM', description: 'Built the CPU, instruction set, control ROM, ALU, and jumps in Logisim, with 256 8-bit control rows and a later 998-row 16-bit experiment.' },
+      { label: 'Software', title: 'Assembler & test programs', description: 'Wrote an assembler and ran Fibonacci, prime generation, memory tests, and an 8-digit Fibonacci program.' },
+      { label: 'HDL + FPGA', title: 'Verilog & Tang Nano 9K', description: 'Rewrote the design in Verilog, added tests, and validated it on an FPGA board before sending it to fabrication.' },
+      { label: 'TinyTapeout', title: 'Tape-out & web toolchain', description: 'Ported JRB8 to Tiny Tapeout with SPI program storage, a small JRP language and compiler, and a WebSerial compile-flash-run tool.' }
     ],
     rotation: '-0.35deg'
   },
   {
     slug: 'led-display',
     title: 'LED clock',
-    eyebrow: 'A clock that kept evolving',
+    eyebrow: 'Wall-mounted HUB75 matrix',
     category: 'Hardware',
     status: 'Built / continuously revised',
     image: '/labeled-media/img_20230129_213119097.jpg',
     alt: 'A large HUB75 LED clock showing a colourful clock face',
-    summary: 'A large networked HUB75 clock that grew from a bleeding low-resolution prototype into a polished clock, visualiser, and animation surface.',
-    note: 'The hardware, ESP driver, web interface, enclosure, brightness behaviour, animations, and content all changed across several physical versions.',
+    summary: 'A networked HUB75 LED clock and animation display that has gone through several hardware and firmware rebuilds.',
+    note: 'Over the years I have swapped out the enclosure, ESP32 driver, matrix library, web UI, auto-brightness, and animations several times.',
     tags: ['ESP32', 'HUB75', 'Web UI'],
     journeyEyebrow: '2019–2026 / commit history',
-    journeyTitle: 'From clock to canvas',
+    journeyTitle: 'Revisions over the years',
     journey: [
-      { label: 'Sep 2019', title: 'Put time on the wall', description: 'The first commit was already a working NTP clock, followed immediately by a split between display code and animation code.' },
-      { label: '2021', title: 'Build clock two', description: 'A second physical version added updated clock models and over-the-air firmware support.' },
-      { label: 'Jan 2023', title: 'Modernise the firmware', description: 'The project moved to PlatformIO, adopted a newer matrix library, and restored time, colour, and remote debugging on the rebuilt display.' },
-      { label: 'Mar–Jun 2025', title: 'Make version two physical', description: 'New enclosure models tightened the display fit while a 60 fps cap and ghosting fixes improved the panel itself.' },
-      { label: '2025–2026', title: 'Treat it as a surface', description: 'Animations, web serving, fonts, transitions, time sync, and daylight-saving behaviour were separated and refined into the current clock.' }
+      { label: 'Sep 2019', title: 'First NTP clock', description: 'Started with a basic NTP clock and split the display driver out from the animation code.' },
+      { label: '2021', title: 'Second hardware revision', description: 'Built a second physical version with updated 3D-printed parts and OTA firmware updates.' },
+      { label: 'Jan 2023', title: 'PlatformIO rewrite', description: 'Moved the firmware to PlatformIO, switched to a newer matrix library, and added remote debugging.' },
+      { label: 'Mar–Jun 2025', title: 'New enclosure & panel fixes', description: 'Printed a tighter enclosure, capped the frame rate at 60 fps, and fixed panel ghosting.' },
+      { label: '2025–2026', title: 'Clean up & web controls', description: 'Separated the animations, web server, fonts, transitions, time sync, and daylight-saving handling.' }
     ],
     rotation: '0.2deg'
   },
   {
     slug: 'robodog',
     title: 'Robot dog',
-    eyebrow: 'Four legs, many revisions',
+    eyebrow: 'BLDC quadruped build',
     category: 'Hardware',
     status: 'In progress',
     image: '/labeled-media/img_20260708_141350321.jpg',
     imagePosition: '50% 50%',
     alt: 'The nearly complete blue and white robot dog with its aluminium frame assembled',
     summary:
-      'An articulated BLDC quadruped brought together through custom controller electronics, wiring, an aluminium frame, and mechanical adaptations—built on an open-source 3D-printed design.',
+      'A 3D-printed brushless quadruped built on Paul Gould’s open-source design, with an aluminium spine, custom motor controllers, and my own wiring and frame tweaks.',
     note:
-      'The mechanical model and original quadruped design are Paul Gould’s. My work here is the physical build, controller electronics, wiring, aluminium structure, and the adaptations needed to bring it together.',
+      'The mechanical design and 3D model are Paul Gould’s. My work is the physical build, custom STM32 motor controllers, wiring harness, aluminium spine, and mechanical adjustments to get everything fitting cleanly.',
     tags: ['Robotics', 'CAD', 'BLDC'],
     href: 'https://github.com/AeroX2/robodog',
     links: [
@@ -114,28 +114,28 @@ export const projects: Project[] = [
     storyPath: '/projects/robodog',
     mediaOrder: 'provided',
     journeyEyebrow: '2025–current / CAD + build history',
-    journeyTitle: 'From open design to four legs',
+    journeyTitle: 'Build progress',
     journey: [
-      { label: 'Apr 2025', title: 'Start from the open design', description: 'The build began from Paul Gould’s open-source 3D-printed BLDC quadruped and its published mechanical model.' },
-      { label: 'Rigging', title: 'Prepare it for simulation', description: 'The credited mechanical model moved into Phobos, where its body and leg parts became an articulated robot hierarchy.' },
-      { label: 'Simulation', title: 'Add physical rules', description: 'Collision shapes, inertia, and bone links were corrected so the model behaved like hardware rather than loose meshes.' },
-      { label: 'Jul 2025', title: 'Rework the rear leg', description: 'Back-leg geometry and exported meshes changed as the printed mechanism met real joint spacing and motion.' },
-      { label: 'Current build', title: 'Assemble the aluminium body', description: 'Printed joints, brushless drives, wiring, and an aluminium spine turned the model into the current four-legged prototype.' }
+      { label: 'Apr 2025', title: 'Base mechanical design', description: 'Started from Paul Gould’s open-source 3D-printed BLDC quadruped and published CAD model.' },
+      { label: 'Rigging', title: 'Phobos URDF setup', description: 'Imported the model into Phobos and set up the body and leg joint hierarchy for simulation.' },
+      { label: 'Simulation', title: 'Collision & inertia', description: 'Fixed collision shapes, inertia tensors, and bone links so the URDF simulated properly.' },
+      { label: 'Jul 2025', title: 'Rear leg rework', description: 'Adjusted the rear leg geometry and meshes after checking real joint clearances on printed parts.' },
+      { label: 'Current build', title: 'Full aluminium frame', description: 'Assembled all four printed leg modules, brushless drives, joint controllers, wiring, and the aluminium spine.' }
     ],
     rotation: '0.25deg'
   },
   {
     slug: 'motor-controller',
     title: 'Custom motor controller',
-    eyebrow: 'The nervous system for the dog',
+    eyebrow: 'Joint controller for the robot dog',
     category: 'Hardware',
     status: 'Bench testing',
     image: '/projects/motor-controller.jpg',
     alt: 'A custom motor controller wired into a robot joint',
     summary:
-      'A compact STM32-based BLDC servo controller with magnetic sensing, CAN-FD, and a custom bootloader path.',
+      'A compact STM32 BLDC servo controller with magnetic position sensing, CAN-FD, and firmware updates over the bus.',
     note:
-      'The board is adapted for assembly-friendly parts and runs SimpleFOC. Firmware updates can travel over CAN-FD, which is much nicer than dismantling a leg for every flash.',
+      'Adapted from moteus for cheaper, easier-to-source parts and running SimpleFOC. Updating firmware over CAN-FD saves taking a leg apart every time I tweak the code.',
     tags: ['KiCad', 'STM32', 'CAN-FD'],
     href: 'https://github.com/AeroX2/moteus-controller',
     credit: {
@@ -145,28 +145,28 @@ export const projects: Project[] = [
     },
     storyPath: '/projects/motor-controller',
     journeyEyebrow: '2023–2026 / commit history',
-    journeyTitle: 'From schematic to networked servo',
+    journeyTitle: 'Board & firmware bring-up',
     journey: [
-      { label: 'Aug 2023', title: 'Draw the controller', description: 'The first board established the compact STM32 motor-control architecture and then pared back component cost.' },
-      { label: '2024', title: 'Bring up power and CAN', description: 'Op-amps, undervoltage lockout, and thermistor circuits were fixed before CAN and the first motor rotation came alive.' },
-      { label: 'Jul 2025', title: 'Close the current loop', description: 'Current sensing reached a working state, CAN-FD support landed, and a terminal interface made live motor control practical.' },
-      { label: 'Feb–Apr 2026', title: 'Tune it like a servo', description: 'Moteus motors, current control, live PID commands, flash-backed settings, and startup alignment turned bring-up into repeatable control.' },
-      { label: 'May 2026', title: 'Flash every leg over CAN', description: 'OpenBLT uploads, per-board identities, bus-off recovery, and target discovery completed the networked firmware path.' }
+      { label: 'Aug 2023', title: 'Initial schematic & layout', description: 'Laid out the first compact STM32 motor controller and swapped in lower-cost parts.' },
+      { label: '2024', title: 'Power & CAN bring-up', description: 'Debugged the op-amps, undervoltage lockout, and thermistor circuits, then got CAN working and spun a motor for the first time.' },
+      { label: 'Jul 2025', title: 'Current loop & CAN-FD', description: 'Got current sensing working, added CAN-FD, and built a terminal interface for live motor control.' },
+      { label: 'Feb–Apr 2026', title: 'Servo tuning', description: 'Added current control, live PID tuning commands, flash-backed settings, and startup encoder alignment.' },
+      { label: 'May 2026', title: 'CAN-FD bootloader', description: 'Added OpenBLT firmware uploads, per-board IDs, bus-off recovery, and target discovery over CAN.' }
     ],
     rotation: '-0.2deg'
   },
   {
     slug: 'light-gun',
     title: 'Wireless light gun',
-    eyebrow: 'IR tracking without the cable',
+    eyebrow: 'Cable-free IR tracking & recoil',
     category: 'Hardware',
     status: 'Working prototype',
     image: '/projects/light-gun-side.jpg',
     alt: 'A white, purple, and black custom wireless light gun',
     summary:
-      'An OpenFIRE-based light gun with ESP-NOW, a dedicated wireless dongle, on-device display, and printed enclosure.',
+      'An OpenFIRE-based wireless light gun using ESP-NOW, a USB receiver dongle, an on-gun OLED display, and a 3D-printed shell.',
     note:
-      'The complete input path combines IR position tracking, filtering, calibration, buttons, force feedback, wireless transport, and USB HID output.',
+      'Handles IR tracking, filtering, calibration, buttons, recoil solenoid feedback, a wireless foot pedal, and USB HID output.',
     tags: ['ESP32', 'IR tracking', '3D printing'],
     href: 'https://github.com/AeroX2/OpenFIRE-Wireless',
     credit: {
@@ -176,132 +176,132 @@ export const projects: Project[] = [
     },
     storyPath: '/projects/light-gun',
     journeyEyebrow: 'Aug 2025 / commit history',
-    journeyTitle: 'From cable cut to arcade ready',
+    journeyTitle: 'Wireless conversion log',
     journey: [
-      { label: '8 Aug', title: 'Fork the wired foundation', description: 'The work began by translating and reshaping OpenFIRE until the wireless variant compiled.' },
-      { label: '9 Aug', title: 'Connect the pedal', description: 'The pedal established the first radio link while the gun-side transport was still being brought up.' },
-      { label: '15 Aug', title: 'Make the whole path work', description: 'Tracking, buttons, recoil data, ESP-NOW transport, and USB output finally operated as one wireless system.' },
-      { label: '17 Aug', title: 'Add feedback and controls', description: 'The on-device display came online alongside trigger, docking-mode, and pause-to-hold fixes.' },
-      { label: '21–25 Aug', title: 'Finish the arcade edges', description: 'Pedal handling, serial performance, MAMEHooker commands, and printable enclosure files completed the working prototype.' }
+      { label: '8 Aug', title: 'Fork OpenFIRE', description: 'Forked the wired OpenFIRE firmware and restructured it so the wireless split would compile.' },
+      { label: '9 Aug', title: 'Wireless pedal link', description: 'Got the foot pedal talking over ESP-NOW first while bringing up the gun-side radio.' },
+      { label: '15 Aug', title: 'End-to-end wireless path', description: 'Wired up tracking, buttons, recoil, ESP-NOW packets, and USB HID output on the receiver.' },
+      { label: '17 Aug', title: 'OLED & trigger fixes', description: 'Brought up the rear status display and fixed trigger, docking-mode, and pause-to-hold behaviour.' },
+      { label: '21–25 Aug', title: 'MAMEHooker & enclosure', description: 'Tuned serial performance, added MAMEHooker recoil commands, and finished the 3D-printed shell and pedal.' }
     ],
     rotation: '0.3deg'
   },
   {
     slug: 'epaper-smart-watch',
     title: 'E-paper smart watch',
-    eyebrow: 'A low-power computer for the wrist',
+    eyebrow: 'Custom PCB, firmware & Android app',
     category: 'Hardware',
     status: 'In progress',
     image: '/projects/epaper-watch-original-desk.jpg',
     alt: 'Original photo of the working e-paper smart watch in its printed enclosure',
     summary:
-      'A working wrist-worn prototype with a round 1.1-inch e-paper display, custom PCB, printed enclosure, and Android companion app.',
+      'A working wrist-worn prototype with a round 1.1-inch e-paper display, custom circular PCB, 3D-printed case, and Kotlin Android app.',
     note:
-      'The STM32WB firmware implements watch screens, alarms, timers, step tracking, environmental readings, and Bluetooth phone integration. The Kotlin companion handles notifications and firmware updates. Current work focuses on display refreshes, button response, and case fit; battery life has not yet been measured.',
+      'The STM32WB firmware runs watch faces, alarms, timers, step tracking, environmental sensors, and BLE sync. The Android app handles phone notifications and Bluetooth firmware updates. Still refining display refreshes, button feel, and case fit; battery life is not measured yet.',
     tags: ['KiCad', 'E-paper', 'STM32', 'Kotlin'],
     href: 'https://github.com/AeroX2/epaper-smart-watch',
     mediaOrder: 'provided',
     journeyEyebrow: '2024–2026 / commit history',
-    journeyTitle: 'Shrinking a computer onto a wrist',
+    journeyTitle: 'Hardware & software milestones',
     journey: [
-      { label: 'Nov 2024', title: 'Lay out the round board', description: 'The first PCB packed display power, controls, charging, sensors, and the wireless MCU into the watch outline.' },
-      { label: 'Feb 2025', title: 'Prepare it for fabrication', description: 'The accelerometer changed, power traces thickened, button pulls were corrected, and the board was prepared for JLCPCB.' },
-      { label: 'May 2025', title: 'Start the firmware', description: 'The first code established the embedded side of the project after the hardware design pass.' },
-      { label: 'Jun 2026', title: 'Bring up the display', description: 'A driver for the ET011TJ1 e-paper panel landed with KiCad 9 migration notes and a consolidated respin ECO.' },
-      { label: 'Jul 2026', title: 'Route version two', description: 'Several routing passes converted the respin into a fully routed board ready for verification.' },
-      { label: 'Nov 2026', title: 'Build the watch and phone software', description: 'The firmware gained navigable watch screens, alarms, timers, step history, and Bluetooth updates, alongside a Kotlin Android companion for phone integration.' },
-      { label: 'Nov 2026', title: 'Wear the prototype', description: 'The working display and custom board are now fitted into a printed case with a strap. Recent iterations refine the case and lugs, button handling, and e-paper cleaning refreshes.' }
+      { label: 'Nov 2024', title: 'First round PCB', description: 'Packed the display power supply, buttons, charging, sensors, and STM32WB onto a circular board.' },
+      { label: 'Feb 2025', title: 'Fab prep', description: 'Swapped the accelerometer, widened power traces, fixed button pull-ups, and prepped files for JLCPCB.' },
+      { label: 'May 2025', title: 'Firmware bring-up', description: 'Started the embedded firmware once the first boards were ready.' },
+      { label: 'Jun 2026', title: 'Display driver & ECO', description: 'Wrote a driver for the ET011TJ1 e-paper panel, migrated to KiCad 9, and collected fixes for rev 2.' },
+      { label: 'Jul 2026', title: 'Rev 2 routing', description: 'Routed the second board revision and ran DRC/verification checks.' },
+      { label: 'Nov 2026', title: 'Watch UI & Android app', description: 'Added watch screens, alarms, timers, step history, BLE firmware updates, and a Kotlin Android companion app.' },
+      { label: 'Nov 2026', title: 'Printed case & wrist test', description: 'Fitted the working board and display into a 3D-printed case with a strap; currently tweaking lugs, buttons, and e-paper refresh cycles.' }
     ],
     rotation: '-0.25deg'
   },
   {
     slug: 'single-key-keyboard',
     title: 'Single-key keyboard',
-    eyebrow: 'Product scope: aggressively controlled',
+    eyebrow: 'One switch, assembly firmware',
     category: 'Oddities',
     status: 'Built',
     image: '/projects/single-key-keyboard.jpg',
     alt: 'Two tiny round purple circuit boards, one fitted with a blue keycap',
     summary:
-      'A complete keyboard with one key, built around a tiny custom round circuit board.',
+      'A tiny USB-C keyboard with a single key, built on a custom round PCB with ATtiny firmware written in assembly.',
     note:
-      'It solves the difficult “too many keys” problem while making every other keyboard problem considerably worse. The firmware is written in assembly.',
+      'Mostly an excuse to design a tiny round PCB and write bare-metal AVR assembly for USB HID. I made a small batch to hand out as giveaways.',
     tags: ['Assembly', 'PCB design', 'USB'],
     href: 'https://github.com/AeroX2/single-key-keyboard',
     journeyEyebrow: 'Aug–Sep 2023 / commit history',
-    journeyTitle: 'One key, all the firmware',
+    journeyTitle: 'Build notes',
     journey: [
-      { label: '6 Aug', title: 'Design the tiny board', description: 'The project started with the round PCB and the deliberately excessive hardware required to support one key.' },
-      { label: '24 Aug', title: 'Find a USB path', description: 'Bootloader experiments moved through megaTinyCore before settling on tinyAVR V-USB support.' },
-      { label: '25 Aug', title: 'Become a keyboard', description: 'The firmware compiled against the correct board revision and the single key finally produced keyboard input.' },
-      { label: '31 Aug', title: 'Work on two operating systems', description: 'A combined keyboard and serial device survived its second attempt and worked on both Linux and Windows.' },
-      { label: 'Sep 2023', title: 'Leave Arduino behind', description: 'The final firmware moved to native code, added configurable strings and EEPROM storage, and squeezed in a longer keyboard string.' }
+      { label: '6 Aug', title: 'Round PCB layout', description: 'Designed the tiny circular PCB around an ATtiny416, USB-C port, and a single key switch.' },
+      { label: '24 Aug', title: 'USB stack', description: 'Tried megaTinyCore bootloaders before settling on tinyAVR V-USB.' },
+      { label: '25 Aug', title: 'First keystroke', description: 'Matched the pinout to the fabricated board revision and got the key typing over USB.' },
+      { label: '31 Aug', title: 'Linux & Windows support', description: 'Got a composite keyboard + serial device working reliably on both Linux and Windows.' },
+      { label: 'Sep 2023', title: 'Native assembly rewrite', description: 'Dropped Arduino for native code, added EEPROM-backed configurable strings, and freed up room for longer macros.' }
     ],
     rotation: '0.4deg'
   },
   {
     slug: 'brother-cart',
     title: 'Brother cartridge emulator',
-    eyebrow: 'Reverse engineering, but make it embroidery',
+    eyebrow: 'Reverse-engineering proprietary embroidery cards',
     category: 'Reverse engineering',
     status: 'Open source',
     image: '/labeled-media/20220322_172518.jpg',
     alt: 'A Brother embroidery cartridge connected to a hand-wired Arduino Mega reader',
     summary:
-      'A hardware and software investigation into the proprietary cartridges used by older Brother embroidery machines.',
+      'Reverse-engineered the proprietary memory cartridges used by older Brother embroidery machines and built a replacement.',
     note:
-      'The project decodes the cartridge format and emulates the original hardware. The practical result is loading custom designs without hunting down increasingly rare plastic cartridges.',
+      'Decodes the cartridge memory layout and emulates the original card so you can load custom embroidery designs without tracking down old plastic cartridges.',
     tags: ['C++', 'Protocols', 'Embroidery'],
     href: 'https://github.com/AeroX2/brother-cart-emulator',
     journeyEyebrow: '2022–2024 / commit history',
-    journeyTitle: 'From mystery cartridge to open format',
+    journeyTitle: 'Reverse-engineering timeline',
     journey: [
-      { label: 'Jul 2022', title: 'Read the original cartridge', description: 'The first code and PlatformIO conversion turned the hand-wired reader into a repeatable way to inspect the proprietary storage.' },
-      { label: 'Sep 2022', title: 'Build the replacement', description: 'The cartridge hardware was simplified by removing unnecessary diodes while retaining the interface the machine expected.' },
-      { label: 'Nov 2022', title: 'Crack the software path', description: 'A Python cracking tool joined the hardware work so imported designs could be understood and prepared outside the machine.' },
-      { label: 'Mar 2023', title: 'Document the patches', description: 'Patch behaviour and the surrounding reverse-engineering process were clarified so the method could be reproduced.' },
-      { label: 'Aug–Oct 2024', title: 'Make the tooling robust', description: 'Community work added sanity checks, verbose diagnostics, multiple card sizes, command-line options, clearer offsets, and stronger error handling.' }
+      { label: 'Jul 2022', title: 'Dump the cartridge', description: 'Wired an Arduino Mega to the cartridge pins and moved the reader code to PlatformIO to dump the memory cleanly.' },
+      { label: 'Sep 2022', title: 'Replacement hardware', description: 'Simplified the replacement cartridge circuit by cutting out unneeded diodes while keeping the interface compatible.' },
+      { label: 'Nov 2022', title: 'Software analysis', description: 'Wrote a Python tool to unpack and patch the stitch format outside the embroidery machine.' },
+      { label: 'Mar 2023', title: 'Write up the patches', description: 'Documented how the patches and offsets work so other people could reproduce the process.' },
+      { label: 'Aug–Oct 2024', title: 'Community improvements', description: 'Contributors added sanity checks, verbose logging, support for multiple card sizes, CLI flags, and better error handling.' }
     ],
     rotation: '-0.3deg'
   },
   {
     slug: 'sand-table',
     title: 'Sand table',
-    eyebrow: 'A coffee table that draws',
+    eyebrow: 'Kinetic coffee table',
     category: 'Oddities',
     status: 'Paused',
     image: '/projects/sand-table.jpg',
     alt: 'A round glass coffee table with a drawing mechanism underneath',
     summary:
-      'A kinetic coffee table that moves a hidden magnet to draw slow, geometric patterns through sand.',
+      'A coffee table with a hidden magnet arm underneath that drags a steel ball through sand to draw geometric patterns.',
     note:
-      'The mechanism was built and moved, but reliability problems put the project on hold. The useful next chapter is diagnosing it rather than pretending it reached a polished ending.',
+      'The mechanism works and draws patterns, but reliability issues put it on hold. Next step is tracking down what binds and slips before spending more time on cosmetics.',
     tags: ['Motion control', '3D printing', 'Furniture'],
     href: 'https://github.com/AeroX2/sand-table',
     storyPath: '/projects/sand-table',
     journeyEyebrow: '2024–2025 / commit history',
-    journeyTitle: 'From coffee table to drawing machine',
+    journeyTitle: 'Mechanism iterations',
     journey: [
-      { label: 'Jun 2024', title: 'Test the mechanism', description: 'The earliest model explored the basic motion layout and the motor-driven gear train beneath the glass.' },
-      { label: 'Jul 2024', title: 'Move the design to FreeCAD', description: 'The mechanical work switched tools so dimensions, constraints, and revisions could be managed more deliberately.' },
-      { label: 'Sep 2024', title: 'Converge on a layout', description: 'Successive updates narrowed the mechanism toward a design that could actually fit inside the table.' },
-      { label: 'Apr 2025', title: 'Choose a single-arm SCARA', description: 'The drawing mechanism simplified to a single arm and gained the first committed control code.' },
-      { label: 'May 2025', title: 'Build, learn, pause', description: 'Final model updates produced the physical prototype; motion worked, but reliability issues made the next step diagnosis rather than polish.' }
+      { label: 'Jun 2024', title: 'First gear train', description: 'Mocked up the motor-driven gear train and checked how it would sit under the glass.' },
+      { label: 'Jul 2024', title: 'Switch to FreeCAD', description: 'Moved the CAD into FreeCAD so dimensions and constraints were easier to tweak.' },
+      { label: 'Sep 2024', title: 'Fit inside the table', description: 'Shrank the mechanism across a few revisions until it cleared the table frame.' },
+      { label: 'Apr 2025', title: 'Single-arm SCARA', description: 'Simplified the linkage to a single SCARA arm and committed the first control firmware.' },
+      { label: 'May 2025', title: 'Prototype & pause', description: 'Built and ran the physical prototype; paused it after hitting mechanical reliability issues.' }
     ],
     rotation: '0.15deg'
   },
   {
     slug: 'moon-lamp',
     title: 'Moon lamp',
-    eyebrow: 'The moon, now with firmware',
+    eyebrow: 'Motorised 3D-printed lunar globe',
     category: 'Oddities',
     status: 'Built',
     image: '/projects/moon-lamp.jpg',
     alt: 'A large illuminated moon globe on a yellow custom stand',
     summary:
-      'A large illuminated lunar globe on a custom printed stand, because ordinary lamps were apparently solved already.',
+      'A 3D-printed illuminated moon globe on a custom motorised stand that slowly rotates the lamp.',
     note:
-      'The finished object hides a less glamorous stack of lighting experiments, printed fixtures, cable routing, and several versions of the top mount.',
+      'Took a few rounds of lighting tests, printed bearing rings, cable routing, and top-mount tweaks to get the glow and rotation right.',
     tags: ['Lighting', 'Fabrication', 'ESP'],
     href: 'https://makerworld.com/en/models/1541080-moon-globe-holder-with-motor#profileId-1617374',
     hrefLabel: 'MakerWorld',
@@ -313,39 +313,39 @@ export const projects: Project[] = [
     links: [
       { label: 'MakerWorld model', href: 'https://makerworld.com/en/models/1541080-moon-globe-holder-with-motor#profileId-1617374' }
     ],
-    journeyEyebrow: 'Physical revisions / build evidence',
-    journeyTitle: 'Making the moon turn',
+    journeyEyebrow: 'Physical revisions',
+    journeyTitle: 'Build steps',
     journey: [
-      { label: 'Lighting tests', title: 'Find the right glow', description: 'Early experiments balanced enough internal light for the lunar relief without turning the globe into a featureless white ball.' },
-      { label: 'Globe print', title: 'Print the moon in one piece', description: 'The revised globe became a continuous thin-walled print so its surface texture could carry through the light.' },
-      { label: 'Stand', title: 'Give it a physical base', description: 'A weighted printed stand established the height, cable route, and visual proportions of the finished lamp.' },
-      { label: 'Drive', title: 'Hide the rotation mechanism', description: 'A printed bearing ring, motor, and lighting mount were packed directly beneath the removable globe.' },
-      { label: 'Finished build', title: 'Let the moon orbit', description: 'The assembled lamp combined the illuminated globe, concealed wiring, and slow motor drive into the final rotating object.' }
+      { label: 'Lighting tests', title: 'Dial in the LED brightness', description: 'Tested internal LED setups so the craters stayed visible without blowing out the surface.' },
+      { label: 'Globe print', title: 'One-piece shell', description: 'Printed the revised moon as a single thin-walled shell so light carried evenly through the texture.' },
+      { label: 'Stand', title: 'Weighted base', description: 'Designed a printed stand with space for weights and clean cable routing.' },
+      { label: 'Drive', title: 'Hidden rotation ring', description: 'Tucked a printed bearing ring, small motor, and LED mount directly under the removable globe.' },
+      { label: 'Finished build', title: 'Final assembly', description: 'Put the globe, hidden wiring, and slow motor drive together into the finished lamp.' }
     ],
     rotation: '-0.15deg'
   },
   {
     slug: 'epaper-frame',
     title: 'Ethereal ink frame',
-    eyebrow: 'Generative art with a slow refresh rate',
+    eyebrow: 'On-device AI art on e-paper',
     category: 'Oddities',
     status: 'Built',
     image: '/projects/epaper-frame.jpg',
     alt: 'A white e-paper picture frame showing generative science-fiction artwork',
     summary:
-      'A framed e-paper display for generated artwork: quiet, persistent, and a little uncanny.',
+      'A wall-mounted e-paper picture frame that generates new artwork locally on a Raspberry Pi every day.',
     note:
-      'The display turns the limitations of e-paper into the point. Images arrive slowly, remain without power, and feel more like prints than screens.',
+      'Runs SDXL Turbo locally via OnnxStream, dithers the output for the colour e-paper panel, and holds the image with zero power between refreshes.',
     tags: ['E-paper', 'Generative art', 'Web'],
     href: 'https://github.com/AeroX2/ethereal-ink-frame',
     journeyEyebrow: 'Dec 2023–Feb 2024 / commit history',
-    journeyTitle: 'From generated image to quiet print',
+    journeyTitle: 'Software pipeline',
     journey: [
-      { label: '17 Dec', title: 'Start the image service', description: 'The first backend established the path from a generated image to something the frame could consume.' },
-      { label: '19 Dec', title: 'Build the controls', description: 'The web interface took shape while test images exposed the practical limits of the display pipeline.' },
-      { label: '21 Dec', title: 'Make images e-paper ready', description: 'Dithering, paths, image browsing, forms, and BMP output were wired into one working flow.' },
-      { label: '22 Dec', title: 'Close the loop', description: 'The first complete version connected the interface, processing, storage, and frame output end to end.' },
-      { label: 'Jan–Feb 2024', title: 'Refine the character', description: 'Cleaner data handling and a better dither algorithm shifted the result from a screen preview toward something that reads like a print.' }
+      { label: '17 Dec', title: 'Image backend', description: 'Built the initial FastAPI service to generate images and feed them to the display.' },
+      { label: '19 Dec', title: 'Web controls', description: 'Added a web UI for prompts and settings while testing the display pipeline.' },
+      { label: '21 Dec', title: 'Dithering & BMP output', description: 'Wired up image dithering, history browsing, and BMP conversion for the e-paper driver.' },
+      { label: '22 Dec', title: 'End-to-end run', description: 'Connected the web UI, image processing, storage, and e-paper refresh into a working loop.' },
+      { label: 'Jan–Feb 2024', title: 'Better dithering', description: 'Cleaned up the data handling and improved the dithering algorithm so colours looked sharper on the panel.' }
     ],
     rotation: '0.35deg'
   }
@@ -354,56 +354,56 @@ export const projects: Project[] = [
 export const archive = [
   {
     title: 'Flare-On',
-    description: 'Four years of reverse-engineering challenges, suspicious binaries, and physical medals.',
+    description: 'Four years of reverse-engineering challenges, weird binaries, and finisher medals.',
     href: 'https://flare-on.com/',
     tag: 'Reverse engineering',
     slug: 'flare-on'
   },
   {
     title: 'Mechanical wallet',
-    description: 'A printed card wallet whose thumb slider fans five cards out in a staggered cascade, with a rear door for notes and coins.',
+    description: 'A 3D-printed card wallet with a thumb slider that fans five cards out, plus a rear compartment for cash and coins.',
     href: 'https://github.com/AeroX2/wallet',
     tag: 'FreeCAD',
     slug: 'wallet'
   },
   {
     title: 'Advent of Code',
-    description: 'Several years of puzzle solving across Python, Kotlin, Go, and Nim.',
+    description: 'Six years of December programming puzzles in Python, Kotlin, Go, and Nim.',
     href: 'https://github.com/AeroX2?tab=repositories&q=advent-of-code',
     tag: '2019—2024',
     slug: 'advent-of-code'
   },
   {
     title: 'OnnxStream / SDXL',
-    description: 'Contributed Stable Diffusion XL and SDXL Turbo support to a tiny inference engine that runs on a Raspberry Pi Zero 2.',
+    description: 'Added Stable Diffusion XL and SDXL Turbo support to a lightweight C++ inference engine that runs on a Raspberry Pi Zero 2.',
     href: 'https://github.com/vitoplantamura/OnnxStream',
     tag: 'AI inference',
     slug: 'onnxstream-sdxl'
   },
   {
     title: 'Seed reversal GPU optimization',
-    description: 'Split seed and tree computation into separate CUDA kernels, more than doubling performance and making the search practical.',
+    description: 'Split seed filtering and tree-position checks into separate CUDA kernels, more than doubling search speed.',
     href: 'https://github.com/pack-png-mods/seed-reversal-gpu/pull/10',
     tag: 'CUDA',
     slug: 'seed-reversal'
   },
   {
     title: 'FTL ship models',
-    description: 'Printable Blender models of the Kestrel, Rebel Flagship, and Stealth Cruiser from FTL.',
+    description: '3D-printable Blender models of the Kestrel, Rebel Flagship, and Stealth Cruiser from FTL.',
     href: 'https://github.com/AeroX2/ftl-models',
     tag: 'Blender',
     slug: 'ftl-models'
   },
   {
     title: 'Nintendo DS repair',
-    description: 'Hot-air connector replacement followed by a full screen, touch, and audio test.',
+    description: 'Replaced a broken display connector with hot air and verified the screens, touch, and audio.',
     href: 'https://github.com/AeroX2',
     tag: 'Repair',
     slug: 'nintendo-ds'
   },
   {
     title: 'Side quests',
-    description: 'Internet-controlled blinds, reactive TV lighting, infrared photography, clocks, kitchen assistants, and assorted bench experiments.',
+    description: 'Motorised blinds, reactive TV backlighting, infrared photography, clocks, a voice kitchen assistant, and other bench experiments.',
     href: 'https://github.com/AeroX2',
     tag: 'Assorted',
     slug: 'side-quests'
@@ -412,19 +412,19 @@ export const archive = [
 
 export const drawerProjects: Record<string, Project> = {
   'nintendo-ds': {
-    slug: 'nintendo-ds', title: 'Nintendo DS repair', eyebrow: 'Hot air and very small connectors', category: 'Hardware', status: 'Repaired',
-    image: '/labeled-media/img_20250910_104542261.jpg', alt: 'An opened Nintendo DS during repair', summary: 'A broken display connector replaced with hot air and careful board work.',
-    note: 'The final test exercised both displays, touch input, buttons, and audio—the useful proof that the repair was more than a neat solder joint.', tags: ['Repair', 'Hot air', 'Diagnostics'], rotation: '0deg'
+    slug: 'nintendo-ds', title: 'Nintendo DS repair', eyebrow: 'Hot-air SMD rework', category: 'Hardware', status: 'Repaired',
+    image: '/labeled-media/img_20250910_104542261.jpg', alt: 'An opened Nintendo DS during repair', summary: 'Replaced a damaged ribbon connector on a Nintendo DS motherboard with hot air.',
+    note: 'Tested both screens, touch input, buttons, and audio afterwards to make sure everything survived the rework.', tags: ['Repair', 'Hot air', 'Diagnostics'], rotation: '0deg'
   },
   'flare-on': {
-    slug: 'flare-on', title: 'Flare-On', eyebrow: 'Four years of suspicious binaries', category: 'Reverse engineering', status: '4× finisher',
-    image: '/labeled-media/img_20250205_194546494.jpg', alt: 'A Flare-On reverse engineering medal', summary: 'Annual reverse-engineering challenges spanning Windows internals, obfuscation, cryptography, virtual machines, and more.',
-    note: 'The medals are the compact evidence; the interesting part is repeatedly learning unfamiliar systems quickly enough to finish every challenge.', tags: ['Reverse engineering', 'Security', 'Binary analysis'], href: 'https://flare-on.com/', rotation: '0deg'
+    slug: 'flare-on', title: 'Flare-On', eyebrow: 'Annual reverse-engineering CTF', category: 'Reverse engineering', status: '4× finisher',
+    image: '/labeled-media/img_20250205_194546494.jpg', alt: 'A Flare-On reverse engineering medal', summary: 'Reverse-engineering challenges covering Windows internals, obfuscation, custom VMs, crypto, and more.',
+    note: 'Finished all challenges four years running (2022–2025), placing 157th out of 4,100+ entrants in 2025.', tags: ['Reverse engineering', 'Security', 'Binary analysis'], href: 'https://flare-on.com/', rotation: '0deg'
   },
   'onnxstream-sdxl': {
-    slug: 'onnxstream-sdxl', title: 'OnnxStream / SDXL', eyebrow: 'Large models, tiny memory budget', category: 'Low-level', status: 'Open-source contribution',
-    image: '/projects/epaper-frame.jpg', alt: 'A compact generative-art display', summary: 'SDXL and SDXL Turbo running through a deliberately small, stream-oriented C++ inference engine.',
-    note: 'I contributed SDXL Turbo support to OnnxStream. The project keeps memory use low enough for Stable Diffusion XL to run on a Raspberry Pi Zero 2 by streaming model weights and carefully controlling intermediate tensors.', tags: ['C++', 'ONNX', 'SDXL', 'Raspberry Pi'], href: 'https://github.com/vitoplantamura/OnnxStream',
+    slug: 'onnxstream-sdxl', title: 'OnnxStream / SDXL', eyebrow: 'Low-RAM C++ inference', category: 'Low-level', status: 'Open-source contribution',
+    image: '/projects/epaper-frame.jpg', alt: 'A compact generative-art display', summary: 'Added SDXL and SDXL Turbo support to OnnxStream, a streaming C++ inference engine.',
+    note: 'OnnxStream keeps RAM usage low enough to run Stable Diffusion XL on a Raspberry Pi Zero 2 by streaming weights from disk and tightly managing intermediate tensors. Five of my PRs were merged upstream.', tags: ['C++', 'ONNX', 'SDXL', 'Raspberry Pi'], href: 'https://github.com/vitoplantamura/OnnxStream',
     links: [
       { label: 'Upstream repository', href: 'https://github.com/vitoplantamura/OnnxStream' },
       { label: 'SDXL Turbo pull request', href: 'https://github.com/vitoplantamura/OnnxStream/pull/46' },
@@ -432,18 +432,18 @@ export const drawerProjects: Record<string, Project> = {
     ], rotation: '0deg'
   },
   'seed-reversal': {
-    slug: 'seed-reversal', title: 'Seed reversal GPU optimization', eyebrow: 'Searching Minecraft terrain backwards', category: 'Low-level', status: 'Merged contribution',
-    image: '/projects/pack.png', alt: 'The original Minecraft pack.png landscape', summary: 'CUDA work that made a large Minecraft seed search practical instead of merely possible.',
-    note: 'The optimization separated seed filtering from tree-position work so each CUDA kernel could do a narrower job. That more than doubled throughput and cut enough wasted computation to make the full search useful.', tags: ['CUDA', 'GPU compute', 'Reverse engineering'], href: 'https://github.com/pack-png-mods/seed-reversal-gpu/pull/10',
+    slug: 'seed-reversal', title: 'Seed reversal GPU optimization', eyebrow: 'Minecraft pack.png CUDA speedup', category: 'Low-level', status: 'Merged contribution',
+    image: '/projects/pack.png', alt: 'The original Minecraft pack.png landscape', summary: 'CUDA kernel optimisation that more than doubled throughput for the Minecraft pack.png seed search.',
+    note: 'Profiled the kernel with NVIDIA Visual Profiler and saw threads exiting early and wasting warp cycles. Splitting seed filtering and tree-position checks into separate kernels more than doubled speed.', tags: ['CUDA', 'GPU compute', 'Reverse engineering'], href: 'https://github.com/pack-png-mods/seed-reversal-gpu/pull/10',
     links: [
       { label: 'My fork', href: 'https://github.com/AeroX2/seed-reversal-gpu' },
       { label: 'Merged pull request', href: 'https://github.com/pack-png-mods/seed-reversal-gpu/pull/10' }
     ], rotation: '0deg'
   },
   'advent-of-code': {
-    slug: 'advent-of-code', title: 'Advent of Code', eyebrow: 'December, repeatedly', category: 'Low-level', status: '2019—2024',
-    image: '/projects/jrb8-still.jpg', alt: 'A home-built computer representing low-level puzzle work', summary: 'Several years of small, sharp programming puzzles across Python, Kotlin, Go, and Nim.',
-    note: 'These are compact experiments in parsing, graph search, simulation, dynamic programming, and whatever odd constraint the day introduces. Changing languages keeps the annual routine useful as a way to learn rather than just race.', tags: ['Python', 'Kotlin', 'Go', 'Nim'], href: 'https://github.com/AeroX2/advent-of-code-2024',
+    slug: 'advent-of-code', title: 'Advent of Code', eyebrow: 'Annual programming puzzles', category: 'Low-level', status: '2019—2024',
+    image: '/projects/jrb8-still.jpg', alt: 'A home-built computer representing low-level puzzle work', summary: 'Six years of Advent of Code solutions across Python, Kotlin, Go, and Nim.',
+    note: 'Mostly parsing, graph search, simulation, and dynamic programming puzzles. Switching languages each year is a good excuse to pick up something new.', tags: ['Python', 'Kotlin', 'Go', 'Nim'], href: 'https://github.com/AeroX2/advent-of-code-2024',
     links: [
       { label: '2024', href: 'https://github.com/AeroX2/advent-of-code-2024' },
       { label: '2023', href: 'https://github.com/AeroX2/advent-of-code-2023' },
@@ -454,19 +454,19 @@ export const drawerProjects: Record<string, Project> = {
     ], rotation: '0deg'
   },
   'side-quests': {
-    slug: 'side-quests', title: 'Side quests', eyebrow: 'The rest of the workbench', category: 'Oddities', status: 'Assorted',
-    image: '/labeled-media/20211226_144000.jpg', alt: 'A workbench covered in electronics and tools', summary: 'Smaller builds, repairs, experiments, and ideas that do not need a dedicated project card to be worth showing.',
-    note: 'This drawer includes internet-controlled blinds, reactive TV lighting, infrared photography, air-quality clocks, a mechanical segment clock, and kitchen-assistant experiments.', tags: ['Electronics', 'Fabrication', 'Curiosity'], rotation: '0deg'
+    slug: 'side-quests', title: 'Side quests', eyebrow: 'Smaller builds & experiments', category: 'Oddities', status: 'Assorted',
+    image: '/labeled-media/20211226_144000.jpg', alt: 'A workbench covered in electronics and tools', summary: 'Smaller builds, repairs, and weekend experiments that didn’t need their own full write-up.',
+    note: 'Includes motorised blinds, reactive TV backlighting, full-spectrum infrared photography, air-quality clocks, a mechanical segment clock, and an ESP32 kitchen assistant.', tags: ['Electronics', 'Fabrication', 'Experiments'], rotation: '0deg'
   },
   'ftl-models': {
-    slug: 'ftl-models', title: 'FTL ship models', eyebrow: 'Game art made physical', category: 'Oddities', status: 'Printable',
-    image: '/projects/ftl-kestrel-render.png', alt: 'A rendered printable model of the Kestrel from FTL', summary: 'Printable Blender models of the Kestrel, Rebel Flagship, and Stealth Cruiser from FTL.',
-    note: 'The models translate flat in-game ship artwork into objects that still read correctly from every angle.', tags: ['Blender', '3D printing', 'FTL'], href: 'https://github.com/AeroX2/ftl-models', rotation: '0deg'
+    slug: 'ftl-models', title: 'FTL ship models', eyebrow: '3D-printable Blender models', category: 'Oddities', status: 'Printable',
+    image: '/projects/ftl-kestrel-render.png', alt: 'A rendered printable model of the Kestrel from FTL', summary: '3D-printable Blender models of the Kestrel, Rebel Flagship, and Stealth Cruiser from FTL.',
+    note: 'Modeled in Blender from the 2D top-down game sprites so they print cleanly and hold up in 3D.', tags: ['Blender', '3D printing', 'FTL'], href: 'https://github.com/AeroX2/ftl-models', rotation: '0deg'
   },
   wallet: {
-    slug: 'wallet', title: 'Mechanical wallet', eyebrow: 'Pocket-sized mechanism study', category: 'Oddities', status: 'Printable',
-    image: '/projects/wallet.jpg', alt: 'A printed mechanical wallet', summary: 'A printed card wallet whose thumb slider fans five cards out in a staggered cascade, with a rear door for notes and coins.',
-    note: 'The slider, drive cam, and swing arm turn as one linkage about a single pivot; a stepped profile meets each card lane at a different point in the stroke, so the cards rise into a fan instead of a block.', tags: ['FreeCAD', '3D printing', 'Mechanisms'], href: 'https://makerworld.com/en/models/3140570-sliding-wallet#profileId-3546008',
+    slug: 'wallet', title: 'Mechanical wallet', eyebrow: '3D-printed card ejector', category: 'Oddities', status: 'Printable',
+    image: '/projects/wallet.jpg', alt: 'A printed mechanical wallet', summary: 'A 3D-printed card wallet whose thumb slider fans five cards out in a staggered cascade, with a rear compartment for cash and coins.',
+    note: 'The slider, drive cam, and swing arm pivot together on a single axis; a stepped profile engages each card lane at a different point in the throw so the cards fan out evenly.', tags: ['FreeCAD', '3D printing', 'Mechanisms'], href: 'https://makerworld.com/en/models/3140570-sliding-wallet#profileId-3546008',
     credit: {
       prefix: 'Printable model:',
       label: 'Sliding Wallet on MakerWorld',

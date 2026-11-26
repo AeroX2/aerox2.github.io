@@ -43,7 +43,7 @@
   const featuredSlugs = new Set([featuredProject.slug, ...supportingProjects.map((project) => project.slug)]);
   const machineProjects = projects.filter((project) => !featuredSlugs.has(project.slug));
 
-  const homeTitle = 'James Ridey — software, silicon & strange machines';
+  const homeTitle = 'James Ridey — software & hardware';
 
   $effect(() => {
     document.title = selectedProject ? `${selectedProject.title} — James Ridey` : homeTitle;
@@ -174,7 +174,7 @@
 <header class="site-header">
   <a class="wordmark" href="#top">
     <img class="site-logo" src="/site-logo.webp" width="40" height="40" alt="James Ridey" />
-    <small>software / silicon / everything between</small>
+    <small>software / hardware / embedded</small>
   </a>
   <nav aria-label="Primary navigation">
     <a href="#work">Work</a>
@@ -198,14 +198,14 @@
   <div class="project-ticker" aria-hidden="true">
     <div class="ticker-track">
       <div class="ticker-group">
-        <span>Robot dog · four legs assembled</span><span>JRB8 · silicon verified</span>
-        <span>Light gun · wireless path working</span><span>E-paper watch · working wrist-worn prototype</span>
-        <span>Moon lamp · orbit nominal</span>
+        <span>Robot dog · four legs assembled</span><span>JRB8 · 8-bit CPU on silicon</span>
+        <span>Light gun · wireless + recoil working</span><span>E-paper watch · working prototype</span>
+        <span>Moon lamp · motorised stand</span>
       </div>
       <div class="ticker-group">
-        <span>Robot dog · four legs assembled</span><span>JRB8 · silicon verified</span>
-        <span>Light gun · wireless path working</span><span>E-paper watch · working wrist-worn prototype</span>
-        <span>Moon lamp · orbit nominal</span>
+        <span>Robot dog · four legs assembled</span><span>JRB8 · 8-bit CPU on silicon</span>
+        <span>Light gun · wireless + recoil working</span><span>E-paper watch · working prototype</span>
+        <span>Moon lamp · motorised stand</span>
       </div>
     </div>
   </div>
@@ -213,10 +213,10 @@
     <div class="hero-heading-row">
       <div class="hero-identity">
         <h1 id="hero-title"><span>James</span> Ridey<i>.</i></h1>
-        <p class="hero-subtitle">Software engineer / hardware tinkerer</p>
+        <p class="hero-subtitle">Software engineer &amp; hardware builder</p>
       </div>
-      <aside class="hero-field-notes" aria-label="Career field notes">
-        <header><span>JR / operating card</span></header>
+      <aside class="hero-field-notes" aria-label="Career summary">
+        <header><span>JR / summary</span></header>
         <div class="field-note-record">
           <p><strong>2013</strong><span>Career start</span></p>
           <p><strong>FRC</strong><span>software lead / 50 kg robot</span></p>
@@ -225,14 +225,15 @@
         </div>
         <p class="field-note-history"><span>Work history</span><b>Nullify · Canva · Google ×2</b></p>
         <p class="field-note-history"><span>Current work</span><b>Full-stack · performance</b></p>
-        <p class="field-note-history"><span>After hours</span><b>Robotics · silicon · fabrication</b></p>
+        <p class="field-note-history"><span>After hours</span><b>Robotics · PCBs · embedded</b></p>
       </aside>
     </div>
     <div class="hero-ledger">
       <p class="hero-intro">
-        I’m a full-stack software engineer: five years at Canva, now the primary
-        owner of Nullify’s rebuilt frontend. I also design and build hardware, from
-        custom circuit boards and processors to robots and embedded systems.
+        I’m a full-stack software engineer. I spent five years at Canva and now
+        own the rebuilt frontend at Nullify. Outside work I tinker with
+        electronics and robotics — custom PCBs, an 8-bit CPU, a robot dog, and
+        other embedded projects.
       </p>
     </div>
   </section>
@@ -369,38 +370,38 @@
         <article>
           <time>2026—now</time>
           <div class="company-name"><img src={nullifyLogo} alt="" /><h3>Nullify</h3></div>
-          <p>Rebuilt the frontend for Nullify's AI security platform (470 components, initial payload halved), and cut Go and Python service startup times.</p>
+          <p>Rebuilt Nullify’s frontend (470 components, halved initial bundle size) and cut Go and Python service startup times.</p>
           <span>Full-stack product engineering</span>
         </article>
         <article>
           <time>2020—2025</time>
           <div class="company-name"><img src={canvaLogo} alt="" /><h3>Canva</h3></div>
-          <p>Rendered Magic Design previews by adapting the editor's canvas renderer, built the frontend for a RAG prototype, and redesigned Marketplace search filters.</p>
+          <p>Built Magic Design previews by reusing the editor’s canvas renderer, built the frontend for an internal RAG prototype, and redesigned Marketplace search filters.</p>
           <span>Software engineering / AI products</span>
         </article>
         <article>
           <time>2017—2019</time>
           <div class="company-name"><img src={googleLogo} alt="" /><h3>Google</h3></div>
-          <p>Built an internal Google Maps feedback tool, then ported Neighbourly to KaiOS/JioPhone within a 512 MB memory ceiling and wrote the team's first porting specification.</p>
+          <p>Built an internal Google Maps feedback tool, then ported Neighbourly to KaiOS/JioPhone within 512 MB of RAM and wrote the team’s first porting spec.</p>
           <span>Software engineering internships</span>
         </article>
         <article>
           <time>2014—2017</time>
           <div class="company-name"><img src={thoughtDesignLogo} alt="" /><h3>ThoughtDesign</h3></div>
-          <p>Built ASP.NET MVC and Angular applications, then took ownership of Angular projects and their Protractor test infrastructure.</p>
+          <p>Built ASP.NET MVC and Angular web apps, then took ownership of the Angular projects and their Protractor test suite.</p>
           <span>Full-stack software engineering</span>
         </article>
         <article>
           <time>2013—2016</time>
           <div class="company-name"><img src={firstLogo} alt="" /><h3>FIRST Robotics</h3></div>
-          <p>Led software for a 50 kg competition robot, built and tested under the traditional six-week deadline.</p>
+          <p>Led software for a 50 kg competition robot under the six-week build deadline.</p>
           <span>Lead software developer</span>
         </article>
       </div>
       <aside class="credentials-panel" id="credentials" aria-label="Credentials and recognition">
         <div class="resume-subheading">
-          <span>Selected evidence</span>
-          <strong>Qualifications + recognition</strong>
+          <span>Credentials</span>
+          <strong>Certifications &amp; awards</strong>
         </div>
         <div class="credentials-grid">
           <article class="credential-card credential-featured credential-with-proof">
@@ -466,7 +467,7 @@
           </article>
           <article class="credential-card">
             <p class="credential-meta">Competitions</p>
-            <h3>Built and tested under pressure</h3>
+            <h3>Hackathons &amp; CTFs</h3>
             <ul class="credential-highlights">
               <li>Hack Mac — first place</li>
               <li>ASEAN–Australia Codeathon — runner-up</li>
@@ -479,8 +480,8 @@
   </section>
 
   <section class="contact-section section-card" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">End of website. <span>Not of projects<i>.</i></span></h2>
-    <p>Follow the builds, browse the half-finished experiments, or open an issue when I have wired something backwards.</p>
+    <h2 id="contact-title">Out of page. <span>Not out of projects<i>.</i></span></h2>
+    <p>Browse the builds on GitHub, grab my resume, or reach out by email or LinkedIn.</p>
     <div class="contact-actions">
       <a class="button primary" href="https://github.com/AeroX2" target="_blank" rel="noreferrer"><img src={githubIcon} alt="" />GitHub ↗</a>
       <a class="button secondary" href="https://linkedin.com/in/james-ridey" target="_blank" rel="noreferrer"><img src={linkedinIcon} alt="" />LinkedIn ↗</a>
@@ -492,7 +493,7 @@
 
 <footer>
   <span>© {year} James Ridey</span>
-  <span>Designed in code. Tested on hardware. No robots were emotionally harmed.</span>
+  <span>Sydney, Australia</span>
   <a href="#top">Back to top ↑</a>
 </footer>
 
