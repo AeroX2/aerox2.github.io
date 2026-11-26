@@ -1,5 +1,5 @@
 export type ShowcaseMedia =
-  | { type: 'image'; src: string; alt: string; caption: string; wide?: boolean }
+  | { type: 'image'; src: string; alt: string; caption: string; wide?: boolean; label?: string }
   | { type: 'video'; src: string; poster?: string; caption: string; crop?: boolean; position?: string }
   | { type: 'youtube'; src: string; title: string; caption: string }
   | { type: 'model'; src: string; poster?: string; alt: string; caption: string }
@@ -60,6 +60,9 @@ export const showcaseMedia: Record<string, ShowcaseMedia[]> = {
     { type: 'model', src: '/models/ftl-stealth-cruiser.glb', poster: '/projects/ftl-stealth-cruiser-render.png', alt: 'Interactive FTL Stealth Cruiser model', caption: 'The Stealth Cruiser recreated as a printable Blender model.' }
   ],
   'epaper-smart-watch': [
+    { type: 'image', src: '/projects/epaper-watch-ai-studio-watermarked.png', alt: 'AI-generated studio illustration of the e-paper watch based on prototype photos', caption: 'AI-generated studio image based on the original photos below. Button details differ from the physical prototype.', wide: true },
+    { type: 'image', src: '/projects/epaper-watch-original-desk.jpg', alt: 'Original photo of the working e-paper watch and black strap on a desk mat', caption: 'Original, unedited photo — the working watch in its printed enclosure on the desk.' },
+    { type: 'image', src: '/projects/epaper-watch-original-wrist.jpg', alt: 'Original photo of the working e-paper watch worn on a wrist', caption: 'Original, unedited photo — the physical prototype worn on the wrist.' },
     { type: 'board', src: '/boards/epaper-smart-watch.kicad_pcb', title: 'E-paper smart watch', caption: 'Pan, zoom, and inspect the latest routed watch PCB in KiCanvas.' },
     { type: 'image', src: '/projects/epaper-watch-schematic.svg', alt: 'Complete e-paper smart watch schematic', caption: 'The latest power, display, sensing, charging, USB, and wireless design on one schematic sheet.', wide: true },
     { type: 'image', src: '/projects/epaper-watch-3d.png', alt: 'Three-quarter 3D render of the latest e-paper smart watch PCB', caption: 'The latest routed board rendered with the USB-C connector, controls, sensing, charging, and wireless hardware populated.', wide: true },

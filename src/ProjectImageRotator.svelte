@@ -3,7 +3,7 @@
   import { previewSrcset } from './data/pages';
   import { onRotationTick } from './lib/rotationClock';
 
-  type ImageSource = { src: string; alt?: string };
+  type ImageSource = { src: string; alt?: string; label?: string };
 
   let {
     images,
@@ -130,5 +130,22 @@
       style:object-position={position}
     />
     {/key}
+    {#if activeImage.label || (previous !== null && images[previous]?.label)}
+      <span class="image-provenance">{activeImage.label || (previous !== null ? images[previous]?.label : '')}</span>
+    {/if}
   {/if}
 </span>
+
+<style>
+  .image-provenance {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.25rem;
+    background: #171717;
+    color: #fff;
+    font: 600 0.875rem/1.3 sans-serif;
+  }
+</style>

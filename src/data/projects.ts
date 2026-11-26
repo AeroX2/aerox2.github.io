@@ -192,13 +192,13 @@ export const projects: Project[] = [
     eyebrow: 'A low-power computer for the wrist',
     category: 'Hardware',
     status: 'In progress',
-    image: '/projects/epaper-watch-front.jpg',
-    alt: 'A compact round custom e-paper smart watch circuit board',
+    image: '/projects/epaper-watch-original-desk.jpg',
+    alt: 'Original photo of the working e-paper smart watch in its printed enclosure',
     summary:
-      'A custom round smartwatch built around a 1.1-inch e-paper display, Bluetooth MCU, sensors, charging, and power management.',
+      'A working wrist-worn prototype with a round 1.1-inch e-paper display, custom PCB, printed enclosure, and Android companion app.',
     note:
-      'The board compresses the display power supply, wireless MCU, flash, environmental sensing, motion sensing, battery monitoring, charging, buttons, and USB into a wearable round layout.',
-    tags: ['KiCad', 'E-paper', 'Embedded'],
+      'The STM32WB firmware implements watch screens, alarms, timers, step tracking, environmental readings, and Bluetooth phone integration. The Kotlin companion handles notifications and firmware updates. Current work focuses on display refreshes, button response, and case fit; battery life has not yet been measured.',
+    tags: ['KiCad', 'E-paper', 'STM32', 'Kotlin'],
     href: 'https://github.com/AeroX2/epaper-smart-watch',
     mediaOrder: 'provided',
     journeyEyebrow: '2024–2026 / commit history',
@@ -208,7 +208,9 @@ export const projects: Project[] = [
       { label: 'Feb 2025', title: 'Prepare it for fabrication', description: 'The accelerometer changed, power traces thickened, button pulls were corrected, and the board was prepared for JLCPCB.' },
       { label: 'May 2025', title: 'Start the firmware', description: 'The first code established the embedded side of the project after the hardware design pass.' },
       { label: 'Jun 2026', title: 'Bring up the display', description: 'A driver for the ET011TJ1 e-paper panel landed with KiCad 9 migration notes and a consolidated respin ECO.' },
-      { label: 'Jul 2026', title: 'Route version two', description: 'Several routing passes converted the respin into a fully routed board ready for verification.' }
+      { label: 'Jul 2026', title: 'Route version two', description: 'Several routing passes converted the respin into a fully routed board ready for verification.' },
+      { label: 'Nov 2026', title: 'Build the watch and phone software', description: 'The firmware gained navigable watch screens, alarms, timers, step history, and Bluetooth updates, alongside a Kotlin Android companion for phone integration.' },
+      { label: 'Nov 2026', title: 'Wear the prototype', description: 'The working display and custom board are now fitted into a printed case with a strap. Recent iterations refine the case and lugs, button handling, and e-paper cleaning refreshes.' }
     ],
     rotation: '-0.25deg'
   },
@@ -500,7 +502,7 @@ export function projectImages(project: Project) {
   const candidates = [
     { src: project.image, alt: project.alt },
     ...media.flatMap((item) => {
-      if (item.type === 'image') return [{ src: item.src, alt: item.alt }];
+      if (item.type === 'image') return [{ src: item.src, alt: item.alt, label: item.label }];
       if ('poster' in item && item.poster) {
         return [
           { src: item.poster, alt: 'alt' in item ? item.alt : project.alt }

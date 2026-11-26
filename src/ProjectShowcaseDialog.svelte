@@ -34,7 +34,7 @@
   let zoomCloseButton = $state<HTMLButtonElement>();
   let previousFocus: HTMLElement | null = null;
   let zoomOrigin: HTMLElement | null = null;
-  let zoomedImage = $state<{ src: string; alt: string; caption?: string } | null>(null);
+  let zoomedImage = $state<{ src: string; alt: string; caption?: string; label?: string } | null>(null);
 
   const mediaPriority = (item: ShowcaseMedia) => {
     if (item.type === 'model' || item.type === 'robot-model' || item.type === 'board') return 0;
@@ -73,7 +73,7 @@
   }
 
   async function openZoom(
-    image: { src: string; alt: string; caption?: string },
+    image: { src: string; alt: string; caption?: string; label?: string },
     origin: HTMLButtonElement
   ) {
     zoomOrigin = origin;
@@ -193,7 +193,7 @@
               type="button"
               onclick={(event) =>
                 openZoom(
-                  { src: item.src, alt: item.alt, caption: item.caption },
+                  { src: item.src, alt: item.alt, caption: item.caption, label: item.label },
                   event.currentTarget
                 )}
               aria-label={`View ${item.alt} full size`}
@@ -205,7 +205,8 @@
                 alt={item.alt}
                 loading={index === 0 ? 'eager' : 'lazy'}
               />
-              <span aria-hidden="true">Expand image ↗</span>
+              <span class="zoom-hint" aria-hidden="true">Expand image ↗</span>
+              {#if item.label}<strong class="ai-watermark">{item.label}</strong>{/if}
             </button>
           {:else if item.type === 'video'}
             <video
@@ -272,7 +273,10 @@
         <span>Full frame</span>
         <button type="button" onclick={closeZoom} bind:this={zoomCloseButton} aria-label="Close expanded image">Close ×</button>
       </header>
-      <img src={zoomedImage.src} alt={zoomedImage.alt} />
+      <div class="lightbox-image">
+        <img src={zoomedImage.src} alt={zoomedImage.alt} />
+        {#if zoomedImage.label}<strong class="ai-watermark">{zoomedImage.label}</strong>{/if}
+      </div>
       {#if zoomedImage.caption}<p>{zoomedImage.caption}</p>{/if}
     </div>
   </div>
@@ -495,8 +499,10 @@
     font-size: clamp(29px, 4vw, 48px);
   }
   .continuity-track {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    background: var(--ink);
     border: 1px solid var(--ink);
     border-radius: var(--radius-panel);
   }
@@ -507,12 +513,14 @@
     border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
   }
   .continuity-track article {
+    flex: 1 1 200px;
+    min-width: 0;
     position: relative;
     padding: 18px 14px 22px;
     background: var(--paper);
   }
   .continuity-track article + article {
-    border-left: 1px solid var(--ink);
+    border-left: 0;
   }
   .continuity-track article::before {
     position: absolute;
@@ -668,13 +676,33 @@
   .image-lightbox-panel header button {
     color: var(--acid);
   }
-  .image-lightbox-panel > img {
+  .lightbox-image img {
     display: block;
     width: 100%;
     max-height: calc(100vh - 150px);
     margin-top: 14px;
     object-fit: contain;
     background: #cbd2d8;
+  }
+  .lightbox-image {
+    position: relative;
+  }
+  .ai-watermark {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    background: rgba(21, 27, 42, 0.9);
+    color: white;
+    font: 800 14px/1.3 'Recursive Variable', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    white-space: nowrap;
   }
   .image-lightbox-panel > p {
     max-width: 850px;
@@ -685,7 +713,10 @@
   }
   @media (max-width: 800px) {
     .continuity-track {
-      grid-template-columns: 1fr;
+      flex-direction: column;
+    }
+    .continuity-track article {
+      flex-basis: auto;
     }
     .continuity-track article:first-child {
       border-radius: var(--radius-panel) var(--radius-panel) 0 0;

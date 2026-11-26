@@ -199,12 +199,12 @@
     <div class="ticker-track">
       <div class="ticker-group">
         <span>Robot dog · four legs assembled</span><span>JRB8 · silicon verified</span>
-        <span>Light gun · wireless path working</span><span>E-paper watch · routing version two</span>
+        <span>Light gun · wireless path working</span><span>E-paper watch · working wrist-worn prototype</span>
         <span>Moon lamp · orbit nominal</span>
       </div>
       <div class="ticker-group">
         <span>Robot dog · four legs assembled</span><span>JRB8 · silicon verified</span>
-        <span>Light gun · wireless path working</span><span>E-paper watch · routing version two</span>
+        <span>Light gun · wireless path working</span><span>E-paper watch · working wrist-worn prototype</span>
         <span>Moon lamp · orbit nominal</span>
       </div>
     </div>
